@@ -46,7 +46,6 @@ namespace AuthService.API.Controllers
             return BadRequest(erros);
         }
         [HttpPost("logout")]
-        [Authorize(AuthenticationSchemes="UserJwt", Roles = "Administrador,Moderator,Client")]
         public async Task<IActionResult> Logout(LogoutRequest logoutRequest)
         {
             if (ModelState.IsValid)

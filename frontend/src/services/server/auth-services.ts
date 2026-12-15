@@ -40,8 +40,7 @@ export const refreshAsync = async (refreshTokenId: string, userId: string, provi
             deviceName,
             refreshToken,
         })
-    })
-
+    });
     return response;
 }
 export const logout = async (userId: string, deviceId: string) => {
@@ -79,7 +78,7 @@ export const validateUserByRequest = async (req: NextRequest, roles: string[]) =
     const token = await getToken({
         req,
         secret: authSecret
-    })
+    });
     if (!token?.expireIn || !token.role) {
         return false;
     }
@@ -149,7 +148,8 @@ export const accessLogin = async (token: JWT, account: Account, user: User | Ada
             accessToken: data.accessToken,
             refreshTokenId: data.refreshTokenId,
             role: data.role,
-            expireIn: Date.now() + data.expireIn * 1000
+            expireIn: data.expireIn,
+            error: undefined
         }
     } catch (error) {
         console.error("Erro ao acessar login:", error);
@@ -212,7 +212,7 @@ export const refreshAccessToken = async (token: JWT): Promise<JWT> => {
             userId: data.userId,
             accessToken: data.accessToken,
             refreshTokenId: data.refreshTokenId,
-            expireIn: Date.now() + data.expireIn * 1000,
+            expireIn: data.expireIn,
             role: data.role,
             error: undefined
         }
